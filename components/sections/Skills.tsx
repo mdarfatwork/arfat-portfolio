@@ -1,6 +1,6 @@
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { TechLogo } from "@/components/sections/TechLogo";
+import { TechLogo, TechLogoSprite } from "@/components/sections/TechLogo";
 import { skillCategories, type SkillItem } from "@/data/skills";
 import { cn } from "@/lib/utils";
 import styles from "./Skills.module.css";
@@ -26,7 +26,8 @@ function TechnologyCard({ item }: Readonly<{ item: SkillItem }>) {
 
 export function Skills() {
   return (
-    <section id="skills" className="section-padding bg-card/30">
+    <section id="skills" className={cn(styles.section, "section-padding bg-card/30")}>
+      <TechLogoSprite />
       <div className="mx-auto max-w-7xl">
         <FadeIn>
           <SectionHeader
@@ -37,6 +38,7 @@ export function Skills() {
 
         <FadeIn delay={0.08}>
           <div
+            role="region"
             tabIndex={0}
             aria-label="Technical expertise technologies"
             className={cn(

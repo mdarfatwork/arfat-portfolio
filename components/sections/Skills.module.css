@@ -7,8 +7,15 @@
   }
 }
 
+.section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
+}
+
 .viewport {
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  contain: layout style paint;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -21,7 +28,6 @@
   display: flex;
   width: max-content;
   animation: skillsMarquee 90s linear infinite;
-  will-change: transform;
 }
 
 @media (hover: hover) {
@@ -43,7 +49,6 @@
     width: 100%;
     animation: none;
     transform: none;
-    will-change: auto;
   }
 
   .primaryList {
