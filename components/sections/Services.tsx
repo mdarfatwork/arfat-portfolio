@@ -9,7 +9,7 @@ export function Services() {
         <FadeIn>
           <SectionHeader
             title="Freelance Services"
-            subtitle="Providing tailored digital solutions to help businesses grow, operate efficiently, and establish a powerful online presence."
+            subtitle="Selective consulting and freelance development alongside full-time engineering work."
           />
         </FadeIn>
 

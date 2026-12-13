@@ -7,46 +7,24 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/momin-mohammed-arfat/",
   availability: "Available for new opportunities",
   heroHeadline: {
-    line1: "FULL STACK",
-    line2: "AI Engineer",
+    line1: "Full Stack Engineer",
+    line2: "building AI-powered products.",
   },
   heroDescription:
-    "I build scalable SaaS products and AI-powered applications using modern full-stack technologies, from idea to production-ready software.",
+    "I build web applications and AI-driven workflows using Next.js, TypeScript, Node.js, PostgreSQL, and LLM integrations. From application features and database workflows to external API integrations, I focus on turning requirements into working software.",
   aboutIntro:
-    "A Full Stack AI Engineer building scalable SaaS products, AI-powered applications, and modern web experiences.",
+    "I'm a self-taught Full Stack Engineer working with modern web technologies and AI integrations.",
   aboutBio:
-    "I build production-ready software using modern full-stack technologies including Next.js, TypeScript, Node.js, PostgreSQL, and AI tools. My experience includes building SaaS products, AI-powered applications, and complex business platforms from idea to deployment. I enjoy solving real-world problems, owning features end-to-end, and creating products that deliver measurable value.",
+    "At Noorisys Technologies, I've contributed to healthcare, automotive, and AI-enabled applications. Alongside my professional work, I build independent products such as DentAssist AI to explore end-to-end product development, retrieval-augmented generation, and external service integrations.\n\nI enjoy working across frontend interfaces, backend workflows, databases, and APIs. I'm focused on becoming a stronger engineer who can understand requirements, make sound technical decisions, and deliver reliable features from implementation through deployment.",
   philosophy:
-    "My development philosophy centers around building products that solve real-world problems and deliver measurable business value.",
+    "I focus on building useful software that solves practical problems. Whether I am developing a full-stack application, integrating AI capabilities, or automating a workflow, I aim to make the solution reliable, maintainable, and useful to its intended users.",
   philosophyDetail:
-    "Whether I'm building an AI-powered SaaS product, a full-stack application, or automating business workflows, my focus is always on creating scalable software that solves real problems.",
+    "I prioritize clear requirements, readable code, and practical trade-offs from initial implementation through deployment.",
   stats: [
-    { value: "1.5+", label: "Years Experience" },
+    { value: "", label: "Years Experience", dynamic: true },
     { value: "8+", label: "Projects" },
     { value: "5+", label: "AI Integrations" },
     { value: "FS + AI", label: "Specialization" },
-  ],
-  traits: [
-    {
-      title: "Problem Solver",
-      description:
-        "Solving complex engineering challenges with practical and scalable solutions.",
-    },
-    {
-      title: "Team Player",
-      description:
-        "Collaborating with developers, designers, and teams to ship reliable production-ready software.",
-    },
-    {
-      title: "Fast Learner",
-      description:
-        "Quickly adapting to new technologies, AI tools, and modern development practices.",
-    },
-    {
-      title: "Solution Builder",
-      description:
-        "Building complete SaaS products and applications from concept to production.",
-    },
   ],
   navLinks: [
     { label: "Home", href: "#home" },

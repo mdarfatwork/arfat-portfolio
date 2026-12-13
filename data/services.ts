@@ -2,7 +2,7 @@ export const services = [
   {
     title: "AI SaaS Development",
     description:
-      "Building AI-powered SaaS products with LLM integrations, RAG pipelines, automation workflows, and scalable full-stack architecture.",
+      "Building AI-powered SaaS products with LLM integrations, RAG pipelines, automation workflows, and full-stack web architecture.",
     tags: [
       "AI Integrations",
       "RAG Systems",
@@ -13,7 +13,7 @@ export const services = [
   {
     title: "Full-Stack Product Development",
     description:
-      "Building complete web applications from frontend to backend with modern architecture, authentication, databases, and production deployment.",
+      "Building web applications across frontend interfaces, backend APIs, authentication, databases, and deployment.",
     tags: [
       "Next.js Applications",
       "Backend APIs",
@@ -24,7 +24,7 @@ export const services = [
   {
     title: "SaaS MVP Development",
     description:
-      "Helping startups turn ideas into production-ready MVPs with scalable architecture and user-focused experiences.",
+      "Helping startups turn ideas into functional MVPs with modern architecture, clear user workflows, and a foundation for future growth.",
     bullets: [
       "Next.js & TypeScript",
       "PostgreSQL & Modern ORMs",

@@ -1,8 +1,11 @@
+export type ProjectGroup = "featured" | "secondary" | "other";
+
 export type Project = {
   id: string;
   title: string;
   description: string;
   tags: string[];
+  group?: ProjectGroup;
   live?: boolean;
   initials?: string;
   image?: string;
@@ -18,84 +21,19 @@ export const PROJECTS_PAGE_SIZE = 4;
 
 export const projects: Project[] = [
   {
-    id: "welzo-ai",
-    title: "Welzo AI",
-    description:
-      "AI-powered health and wellness platform with conversational AI, chatbot integrations, and intelligent automation workflows.",
-    tags: ["Noorisys", "Client Work", "AI", "Live Project"],
-    live: true,
-    liveUrl: "https://welzo.ai/",
-    image: "/assets/projects/welzo-ai.webp",
-    initials: "WA",
-    context: "Noorisys Technologies",
-    details:
-      "Built while working at Noorisys — Welzo AI is a live health and wellness platform focused on improving user experience through AI-powered interactions. I contributed to AI chatbot integrations, n8n automation workflows, and frontend implementation, helping build scalable AI-driven experiences for the platform.",
-    features: [
-      "AI chatbot integrations",
-      "Health & wellness conversational workflows",
-      "n8n automation pipelines",
-      "Production frontend development",
-    ],
-    technologies: ["Next.js", "TypeScript", "React", "n8n", "AI Integrations"],
-  },
-
-  {
-    id: "e-officine",
-    title: "E-Officine",
-    description:
-      "Healthcare recruitment platform delivering a premium user experience with scalable frontend architecture.",
-    tags: ["Noorisys", "Client Work", "Live Project"],
-    live: true,
-    liveUrl: "https://e-officine.com/",
-    image: "/assets/projects/e-officine.webp",
-    initials: "EO",
-    context: "Noorisys Technologies",
-    details:
-      "Developed while working at Noorisys — E-Officine is a production healthcare recruitment platform. I contributed to responsive frontend development, UI improvements, and scalable application features while ensuring a polished experience for real users.",
-    features: [
-      "Healthcare recruitment workflows",
-      "Responsive production UI",
-      "Frontend architecture improvements",
-      "Client-focused development",
-    ],
-    technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS"],
-  },
-
-  {
-    id: "ab-sidy",
-    title: "AB Sidy",
-    description:
-      "Car auction and management platform with vehicle exchange workflows, invoice systems, and business operations.",
-    tags: ["Noorisys", "Client Work", "Live Project"],
-    live: true,
-    liveUrl: "https://ab-sidy.techtrial.work/",
-    image: "/assets/projects/ab-sidy.webp",
-    initials: "AB",
-    context: "Noorisys Technologies",
-    details:
-      "Built as part of my role at Noorisys — AB Sidy is a Car24-like automotive management platform. I developed major platform workflows including vehicle exchange management, invoice handling, and core frontend modules while maintaining production stability.",
-    features: [
-      "Car auction workflows",
-      "Vehicle exchange management",
-      "Invoice handling system",
-      "Production feature development",
-    ],
-    technologies: ["Next.js", "TypeScript", "React", "REST APIs"],
-  },
-  
-  {
     id: "dentassist-ai",
     title: "DentAssist AI",
+    group: "featured",
     description:
-      "AI-powered dental receptionist SaaS that answers patient questions using clinic-specific knowledge and helps schedule appointments through Google Calendar.",
-    tags: ["AI", "Full Stack", "SaaS", "Live Project"],
+      "AI-powered dental receptionist that answers clinic-specific questions and helps patients schedule appointments through Google Calendar.",
+    tags: ["Personal Project", "AI", "Full Stack", "SaaS"],
     live: true,
     liveUrl: "https://dentassist-care.vercel.app/",
     image: "/assets/projects/dentassist-care.webp",
     initials: "DA",
     context: "Personal Project",
     details:
-      "DentAssist AI is a multi-tenant SaaS platform designed to help dental practices automate routine patient enquiries and appointment scheduling. It combines a clinic-specific AI chatbot with retrieval-augmented generation (RAG), a configurable knowledge base, and Google Calendar integration to help patients find information and schedule appointments.",
+      "DentAssist AI is a multi-tenant SaaS application designed to help dental practices automate routine patient enquiries and appointment scheduling. It combines a clinic-specific knowledge base, retrieval-augmented generation (RAG), and Google Calendar integration. Each practice can configure its clinic information, services, practitioners, and working hours. The application is deployed publicly, but validation with real dental clinics is still pending.",
     features: [
       "Clinic-specific AI chatbot with RAG",
       "Knowledge base with document uploads",
@@ -118,23 +56,121 @@ export const projects: Project[] = [
   },
 
   {
+    id: "welzo-ai",
+    title: "Welzo AI",
+    group: "featured",
+    description:
+      "Health and wellness platform with AI chatbot integrations and automated workflows.",
+    tags: ["Noorisys", "Client Work", "AI"],
+    live: true,
+    liveUrl: "https://welzo.ai/",
+    image: "/assets/projects/welzo-ai.webp",
+    initials: "WA",
+    context: "Noorisys Technologies",
+    details:
+      "Contributed to Welzo AI while working at Noorisys Technologies, focusing on frontend implementation, chatbot integrations, and n8n automation workflows. My work involved connecting application interfaces with AI-powered interactions and supporting the platform's automation capabilities.",
+    features: [
+      "AI chatbot integrations",
+      "Health & wellness conversational workflows",
+      "n8n automation pipelines",
+      "Frontend implementation",
+    ],
+    technologies: ["Next.js", "TypeScript", "React", "n8n", "AI Integrations"],
+  },
+
+  {
+    id: "ab-sidy",
+    title: "AB Sidy",
+    group: "featured",
+    description:
+      "Automotive management platform supporting vehicle auctions, vehicle exchange workflows, and invoice handling.",
+    tags: ["Noorisys", "Client Work"],
+    live: true,
+    liveUrl: "https://ab-sidy.com/",
+    image: "/assets/projects/ab-sidy.webp",
+    initials: "AB",
+    context: "Noorisys Technologies",
+    details:
+      "Contributed to the AB Sidy automotive management platform at Noorisys Technologies. My work included implementing vehicle exchange and invoice workflows, developing frontend modules, and integrating application features with backend APIs.",
+    features: [
+      "Vehicle auction workflows",
+      "Vehicle exchange management",
+      "Invoice handling system",
+      "Frontend modules and API integration",
+    ],
+    technologies: ["Next.js", "TypeScript", "React", "REST APIs"],
+  },
+
+  {
+    id: "e-officine",
+    title: "E-Officine",
+    group: "featured",
+    description:
+      "Healthcare recruitment platform with responsive interfaces and recruitment-focused application workflows.",
+    tags: ["Noorisys", "Client Work", "Frontend"],
+    live: true,
+    liveUrl: "https://e-officine.com/",
+    image: "/assets/projects/e-officine.webp",
+    initials: "EO",
+    context: "Noorisys Technologies",
+    details:
+      "Contributed to E-Officine at Noorisys Technologies, working on frontend development, responsive UI improvements, and application features for a healthcare recruitment platform.",
+    features: [
+      "Healthcare recruitment workflows",
+      "Responsive UI improvements",
+      "Frontend development",
+      "Recruitment application features",
+    ],
+    technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS"],
+  },
+
+  {
+    id: "coopay",
+    title: "Coopay",
+    group: "secondary",
+    description:
+      "Expense-sharing SaaS for managing shared expenses, recurring payments, debt settlement, and transaction tracking.",
+    tags: ["Client Work", "Full Stack", "Private Project"],
+    initials: "CP",
+    context: "Freelance (Luis)",
+    details:
+      "Developed features for a shared-expense management SaaS application during freelance work, including custom expense-splitting logic, recurring expenses, debt settlement, file uploads, and AI-assisted transaction extraction.",
+    features: [
+      "Expense sharing system",
+      "Debt settlement workflows",
+      "Recurring expenses",
+      "AI transaction extraction",
+    ],
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Drizzle",
+      "PostgreSQL",
+      "BetterAuth",
+      "UploadThing",
+      "Gemini",
+    ],
+  },
+
+  {
     id: "noorisys",
     title: "Noorisys",
+    group: "secondary",
     description:
-      "Corporate website for a SaaS engineering company helping startups build scalable digital products.",
-    tags: ["Noorisys", "Frontend", "Live Project"],
+      "Corporate website for a SaaS engineering company showcasing services, capabilities, and case studies.",
+    tags: ["Noorisys", "Frontend"],
     live: true,
     liveUrl: "https://noorisys.com/",
     image: "/assets/projects/noorisys.webp",
     initials: "NS",
     context: "Noorisys Technologies",
     details:
-      "Led frontend development for the redesigned Noorisys corporate website. Built a modern marketing platform with responsive layouts, animations, case studies, and conversion-focused experiences for a global SaaS engineering brand.",
+      "Contributed to the frontend development of the redesigned Noorisys corporate website, implementing responsive marketing pages, UI animations, and case study layouts.",
     features: [
-      "Modern corporate website",
+      "Corporate website implementation",
       "Responsive marketing pages",
       "Interactive UI animations",
-      "Conversion-focused design",
+      "Case study layouts",
     ],
     technologies: [
       "Next.js",
@@ -148,20 +184,21 @@ export const projects: Project[] = [
   {
     id: "quickfolio",
     title: "QuickFolio",
+    group: "other",
     description:
-      "Developer-focused portfolio builder for quickly creating and showcasing personal websites.",
-    tags: ["Next.js", "Full Stack", "Live Project"],
+      "Portfolio builder that helps developers create personal websites through a streamlined workflow built with Next.js.",
+    tags: ["Personal Project", "Next.js", "Full Stack"],
     live: true,
     liveUrl: "https://quickfolio-arfat.vercel.app/",
     githubUrl: "https://github.com/mdarfatwork/QuickFolio",
     image: "/assets/projects/quickfolio.webp",
     details:
-      "QuickFolio is a portfolio generation platform built for developers. It provides a fast way to create modern portfolio websites with a responsive interface, optimized performance, and a scalable Next.js architecture.",
+      "QuickFolio is a portfolio builder built for developers with Next.js, providing a streamlined workflow and responsive interface for creating personal websites.",
     features: [
       "Portfolio generation workflow",
       "Next.js App Router architecture",
-      "Modern responsive UI",
-      "Performance-focused development",
+      "Responsive interface",
+      "Streamlined setup flow",
     ],
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
   },
@@ -169,9 +206,10 @@ export const projects: Project[] = [
   {
     id: "dm-genie",
     title: "DM Genie",
+    group: "other",
     description:
       "AI-powered LinkedIn outreach assistant that generates personalized messages using resume and job context.",
-    tags: ["AI", "Next.js", "Live Project"],
+    tags: ["Personal Project", "AI", "Next.js"],
     live: true,
     liveUrl: "https://dmgenie-arfat.vercel.app/",
     githubUrl: "https://github.com/mdarfatwork/dmgenie",
@@ -197,18 +235,19 @@ export const projects: Project[] = [
   {
     id: "lettergenie",
     title: "LetterGenie",
+    group: "other",
     description:
-      "AI-powered cover letter generator creating personalized professional documents instantly.",
-    tags: ["AI", "SaaS", "Live Project"],
+      "AI-powered cover letter generator that creates tailored cover letters from user background and role details.",
+    tags: ["Personal Project", "AI", "SaaS"],
     live: true,
     liveUrl: "https://lettergenie.vercel.app/",
     githubUrl: "https://github.com/mdarfatwork/lettergenie",
     image: "/assets/projects/lettergenie.webp",
     details:
-      "LetterGenie is an AI document generation SaaS tool that creates personalized cover letters using user information and AI workflows. Built with modern authentication, database systems, and AI integration.",
+      "LetterGenie is an AI cover letter generator built with Next.js, authentication, database storage, and Gemini integration to produce tailored cover letters from user inputs.",
     features: [
       "AI cover letter generation",
-      "Personalized document creation",
+      "Tailored document creation",
       "User authentication",
       "Database-backed SaaS workflow",
     ],
@@ -217,33 +256,6 @@ export const projects: Project[] = [
       "TypeScript",
       "Clerk",
       "PostgreSQL",
-      "Gemini",
-    ],
-  },
-
-  {
-    id: "coopay",
-    title: "Coopay",
-    description:
-      "Expense-sharing SaaS platform with split payments, debt management, and financial tracking workflows.",
-    tags: ["Full Stack", "Private Project"],
-    initials: "CP",
-    context: "Freelance (Luis)",
-    details:
-      "Coopay is a freelance SaaS application built for managing shared expenses. It includes custom split logic, recurring expenses, debt settlement, reminders, file uploads, and AI-powered transaction extraction.",
-    features: [
-      "Expense sharing system",
-      "Debt settlement workflows",
-      "Recurring expenses",
-      "AI transaction extraction",
-    ],
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Drizzle",
-      "PostgreSQL",
-      "BetterAuth",
-      "UploadThing",
       "Gemini",
     ],
   },

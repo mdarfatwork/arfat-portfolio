@@ -17,25 +17,12 @@ export function About() {
         </FadeIn>
 
         <FadeIn delay={0.1}>
-          <p className="mt-8 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            {profile.aboutBio}
-          </p>
+          <div className="mt-8 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg">
+            {profile.aboutBio.split("\n\n").map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </FadeIn>
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {profile.traits.map((trait, i) => (
-            <FadeIn key={trait.title} delay={0.1 * i}>
-              <div className="rounded-2xl border border-border bg-card p-6 transition-colors hover:border-foreground/30">
-                <h3 className="font-heading text-lg font-semibold text-foreground">
-                  {trait.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {trait.description}
-                </p>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
 
         <FadeIn delay={0.2}>
           <div className="mt-16 rounded-2xl border border-dashed border-border bg-muted/30 p-8 md:p-10">

@@ -142,7 +142,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-bold tracking-widest text-background uppercase transition-transform hover:scale-105"
                     >
                       <ExternalLink size={18} />
-                      Visit Site
+                      Live Demo
                     </a>
                   )}
                   {project.githubUrl && (
@@ -153,7 +153,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-bold tracking-widest text-foreground uppercase transition-colors hover:bg-muted"
                     >
                       <ExternalLink size={18} />
-                      GitHub
+                      Source Code
                     </a>
                   )}
                 </div>
@@ -169,6 +169,24 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   <p className="text-lg leading-relaxed text-muted-foreground">
                     {project.details}
                   </p>
+
+                  {project.technologies.length > 0 && (
+                    <div className="mt-8">
+                      <h4 className="mb-3 text-xs font-bold tracking-widest text-muted-foreground uppercase">
+                        Technologies
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {project.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-foreground/80"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div>

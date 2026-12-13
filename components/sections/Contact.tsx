@@ -26,8 +26,9 @@ export function Contact() {
               Ready to innovate?
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-              I&apos;m currently available for freelance projects, technical
-              consulting, and full-time opportunities.
+              I&apos;m currently open to full-time Full Stack Engineer and Product
+              Engineer opportunities, with consulting and freelance projects
+              considered selectively.
             </p>
           </div>
         </FadeIn>

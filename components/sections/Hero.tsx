@@ -5,8 +5,12 @@ import { ChevronDown } from "lucide-react";
 import { profile } from "@/data/profile";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { formatExperienceYears } from "@/lib/experience-duration";
+import { useIsClient } from "@/lib/use-is-client";
 
 export function Hero() {
+  const isClient = useIsClient();
+  const experienceValue = isClient ? formatExperienceYears() : "\u2014";
   return (
     <section
       id="home"
@@ -22,14 +26,14 @@ export function Hero() {
         </motion.div>
 
         <motion.h1
-          className="mt-10 font-heading text-6xl font-bold leading-none tracking-tighter text-foreground md:text-8xl lg:text-9xl"
+          className="mt-10 font-heading text-4xl font-bold leading-tight tracking-tighter text-foreground sm:text-5xl md:text-7xl lg:text-8xl"
           initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
         >
-          {profile.heroHeadline.line1}
+          {profile.heroHeadline.line1}{" "}
           <br />
-          <span className="font-serif text-5xl font-normal italic text-muted-foreground md:text-7xl lg:text-8xl">
+          <span className="font-serif text-3xl font-normal italic text-muted-foreground sm:text-4xl md:text-6xl lg:text-7xl">
             {profile.heroHeadline.line2}
           </span>
         </motion.h1>
@@ -54,6 +58,14 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.35 }}
         >
           <Button href="#projects">View Projects</Button>
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center rounded-full border border-border bg-background px-10 py-4 text-sm font-semibold tracking-wide text-foreground transition-all duration-300 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            GitHub
+          </a>
           <Button href="#contact" variant="outline">
             Let&apos;s Work Together
           </Button>
@@ -68,7 +80,9 @@ export function Hero() {
           {profile.stats.map((stat) => (
             <div key={stat.label} className="flex flex-col items-center">
               <p className="font-heading text-3xl font-bold text-foreground md:text-4xl">
-                {stat.value}
+                {"dynamic" in stat && stat.dynamic
+                  ? experienceValue
+                  : stat.value}
               </p>
               <p className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
                 {stat.label}
