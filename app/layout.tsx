@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Providers } from "@/components/providers/Providers";
 import { profile } from "@/data/profile";
+import { getAgentSearchMeta } from "@/lib/agent-search";
 import { getSiteUrl, siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -19,6 +20,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 const siteUrl = getSiteUrl();
+const agentSearchMeta = getAgentSearchMeta(siteUrl);
 const title = `${profile.name} | Full Stack Developer Portfolio`;
 
 export const metadata: Metadata = {
@@ -99,6 +101,10 @@ export const metadata: Metadata = {
     "oauth-authorization-server": `${siteUrl}/.well-known/oauth-authorization-server`,
     jwks: `${siteUrl}/.well-known/jwks.json`,
     "http-message-signatures-directory": `${siteUrl}/.well-known/http-message-signatures-directory`,
+    "agent:instructions": agentSearchMeta.instructions,
+    "agent:endpoint": agentSearchMeta.endpoint,
+    "agent:method": agentSearchMeta.method,
+    "agent:documentation": agentSearchMeta.documentation,
   },
 };
 

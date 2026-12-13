@@ -3,6 +3,7 @@ import { experience } from "@/data/experience";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
+import { getAgentMarkdownFrontMatter } from "@/lib/agent-search";
 import { getSiteUrl } from "@/lib/site";
 
 export function getLlmsTxt(): string {
@@ -40,6 +41,7 @@ ${profile.aboutIntro}
 - [ARD AI Catalog](${siteUrl}/.well-known/ai-catalog.json): Agentic Resource Discovery manifest
 - [MCP Server Card](${siteUrl}/.well-known/mcp/server-card.json): Model Context Protocol server metadata (SEP-1649)
 - [Agent Skills Index](${siteUrl}/.well-known/agent-skills/index.json): Agent Skills Discovery RFC v0.2.0 index
+- [Search for Agents](${siteUrl}/.well-known/search?q={query}): Site-wide Markdown search endpoint for AI agents
 - [Auth.md Specification](${siteUrl}/auth.md): Agent authentication and dynamic client registration discovery
 - [API Catalog](${siteUrl}/.well-known/api-catalog): RFC 9727 linkset API & resource catalog
 - [OAuth 2.0 Protected Resource](${siteUrl}/.well-known/oauth-protected-resource): RFC 9728 OAuth resource metadata
@@ -140,7 +142,8 @@ ${serviceBlocks}
 - Robots: ${siteUrl}/robots.txt
 - ARD AI Catalog: ${siteUrl}/.well-known/ai-catalog.json
 - MCP Server Card: ${siteUrl}/.well-known/mcp/server-card.json
-- Agent Skills Discovery: ${siteUrl}/.well-known/agent-skills/index.json
+- [Agent Skills Discovery](${siteUrl}/.well-known/agent-skills/index.json)
+- Search for Agents: ${siteUrl}/.well-known/search?q={query}
 - Auth.md: ${siteUrl}/auth.md
 - API Catalog: ${siteUrl}/.well-known/api-catalog
 - OAuth Protected Resource: ${siteUrl}/.well-known/oauth-protected-resource
@@ -169,8 +172,6 @@ export function getMarkdownForPath(pathname: string): string {
   while (normalized.length > 1 && normalized.endsWith("/")) {
     normalized = normalized.slice(0, -1);
   }
-  if (normalized === "/llms.txt") {
-    return getLlmsTxt();
-  }
-  return getLlmsFullTxt();
+  const body = normalized === "/llms.txt" ? getLlmsTxt() : getLlmsFullTxt();
+  return `${getAgentMarkdownFrontMatter()}\n\n${body}`;
 }
