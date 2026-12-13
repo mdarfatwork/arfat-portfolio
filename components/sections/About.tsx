@@ -10,14 +10,14 @@ export function About() {
           <h2 className="font-heading text-4xl font-bold tracking-tight text-foreground md:text-5xl lg:text-6xl">
             Hello, I&apos;m {profile.shortName}.
           </h2>
-          <p className="mt-4 max-w-3xl text-lg font-semibold text-foreground md:text-xl">
+          <p className="mt-4 text-lg font-semibold text-foreground md:text-xl">
             {profile.aboutIntro}
           </p>
           <div className="mt-6 h-1 w-16 rounded-full bg-foreground" />
         </FadeIn>
 
         <FadeIn delay={0.1}>
-          <div className="mt-8 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg">
+          <div className="mt-8 space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg">
             {profile.aboutBio.split("\n\n").map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

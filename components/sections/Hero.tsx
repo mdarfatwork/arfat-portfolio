@@ -58,14 +58,6 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.35 }}
         >
           <Button href="#projects">View Projects</Button>
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-full border border-border bg-background px-10 py-4 text-sm font-semibold tracking-wide text-foreground transition-all duration-300 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            GitHub
-          </a>
           <Button href="#contact" variant="outline">
             Let&apos;s Work Together
           </Button>

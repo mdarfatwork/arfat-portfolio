@@ -10,7 +10,7 @@ export function Experience() {
         <FadeIn>
           <SectionHeader
             title="Professional Experience"
-            subtitle="Building production-ready applications, collaborating with teams, and delivering scalable software solutions across SaaS and AI-powered products."
+            subtitle="Full-stack application development across healthcare, automotive, and AI-enabled products, with experience implementing frontend features, integrating APIs, and building automation workflows."
           />
         </FadeIn>
 
