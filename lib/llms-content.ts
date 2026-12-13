@@ -1,41 +1,91 @@
 import { certifications } from "@/data/certifications";
+import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { profile } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { type Project, projects } from "@/data/projects";
 import { skills } from "@/data/skills";
 import { getAgentMarkdownFrontMatter } from "@/lib/agent-search";
 import { getSiteUrl } from "@/lib/site";
 
+const POSITIONING = "Full Stack Engineer building AI-powered products.";
+
+function formatProjectBlock(project: Project): string {
+  const featuredTag = project.group === "featured" ? " [Featured]" : "";
+  const links = [
+    project.liveUrl ? `- Live URL: ${project.liveUrl}` : null,
+    project.githubUrl ? `- GitHub: ${project.githubUrl}` : null,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const features = project.features.map((f) => `- ${f}`).join("\n");
+  const linksBlock = links ? `\n${links}` : "";
+
+  return `#### ${project.title}${featuredTag}
+${project.description}
+
+${project.details}
+
+Key capabilities / contributions:
+${features}
+
+Technologies: ${project.technologies.join(", ")}${linksBlock}`;
+}
+
 export function getLlmsTxt(): string {
   const siteUrl = getSiteUrl();
+  const canonicalUrl = `${siteUrl}/`;
+
+  const skillSummary = skills
+    .map((group) => `- **${group.title}:** ${group.tags.join(", ")}`)
+    .join("\n");
 
   return `# ${profile.name}
 
-> ${profile.title}. ${profile.heroDescription}
+> ${POSITIONING}
 
-${profile.aboutIntro}
+${profile.aboutIntro} I build web applications, backend workflows, and AI-enabled features using Next.js, TypeScript, Node.js, PostgreSQL, and LLM integrations.
 
-## Contact
+## Profile & Contact
 
+- [Portfolio Website](${canonicalUrl}): Canonical portfolio
+- [Full Profile (llms-full.txt)](${siteUrl}/llms-full.txt): Detailed skills, experience, and project descriptions
+- [GitHub](${profile.github}): Public repositories
+- [LinkedIn](${profile.linkedin}): Professional profile
 - Email: ${profile.email}
-- GitHub: ${profile.github}
-- LinkedIn: ${profile.linkedin}
-- Website: ${siteUrl}
+
+## Core Skills
+
+${skillSummary}
+
+## Experience
+
+- **Software Engineer — Noorisys Technologies Pvt. Ltd.** (Sep 2025 — Present): Contributing to healthcare, automotive, and AI-enabled client applications (Welzo AI, AB Sidy, E-Officine, Noorisys website).
+- **Full-Stack Developer — Freelance (Luis)** (Feb 2025 — Sep 2025): Contributed full-stack features and Gemini-assisted transaction extraction to Coopay, a private expense-sharing SaaS.
+
+## Featured Projects
+
+- [DentAssist AI](https://dentassist-care.vercel.app/): Deployed personal multi-tenant SaaS for dental clinic enquiry handling (RAG) and Google Calendar scheduling; validation with real dental clinics is pending.
+- [Welzo AI](https://welzo.ai/): Client work at Noorisys Technologies; contributed frontend implementation, AI chatbot integrations, and n8n automation workflows.
+- [AB Sidy](https://ab-sidy.com/): Client work at Noorisys Technologies; contributed vehicle exchange, auction, and invoice-handling workflows plus frontend and backend API integration.
+- [E-Officine](https://e-officine.com/): Client work at Noorisys Technologies; contributed frontend development and responsive UI for a healthcare recruitment platform.
+- **Coopay** (Private freelance SaaS project): Contributed expense-splitting logic, debt settlement, recurring expenses, and Gemini-assisted transaction extraction.
+
+Other completed projects ([Noorisys corporate website](https://noorisys.com/), [QuickFolio](https://quickfolio-arfat.vercel.app/), [DM Genie](https://dmgenie-arfat.vercel.app/), and [LetterGenie](https://lettergenie.vercel.app/)) are detailed in the [full profile](${siteUrl}/llms-full.txt).
 
 ## Sections
 
-- [Home](${siteUrl}/#home): Hero and introduction
-- [About](${siteUrl}/#about): Background and development philosophy
+- [Home](${siteUrl}/#home): Introduction and overview
+- [About](${siteUrl}/#about): Background and engineering approach
 - [Skills](${siteUrl}/#skills): Technical expertise
-- [Experience](${siteUrl}/#experience): Professional work history
-- [Projects](${siteUrl}/#projects): Featured portfolio projects
-- [Certifications](${siteUrl}/#certifications): Professional certifications
-- [Services](${siteUrl}/#services): Freelance and consulting services
-- [Contact](${siteUrl}/#contact): Get in touch
+- [Experience](${siteUrl}/#experience): Work history
+- [Projects](${siteUrl}/#projects): Portfolio projects
+- [Certifications](${siteUrl}/#certifications): IBM / Coursera certifications
+- [Services](${siteUrl}/#services): SaaS, AI-powered apps, and full-stack web development
+- [Contact](${siteUrl}/#contact): Contact details
 
 ## Optional
 
-- [Full profile for LLMs](${siteUrl}/llms-full.txt): Extended biography, projects, and experience
 - [A2A Agent Card](${siteUrl}/.well-known/agent-card.json): Agent-to-Agent (A2A) protocol discovery card
 - [Personal Agent Protocol (Poppy)](${siteUrl}/.well-known/poppy.json): PAP / Poppy draft 0.1 discovery manifest
 - [ARD AI Catalog](${siteUrl}/.well-known/ai-catalog.json): Agentic Resource Discovery manifest
@@ -54,6 +104,7 @@ ${profile.aboutIntro}
 
 export function getLlmsFullTxt(): string {
   const siteUrl = getSiteUrl();
+  const canonicalUrl = `${siteUrl}/`;
 
   const skillBlocks = skills
     .map((group) => `### ${group.title}\n${group.tags.join(", ")}`)
@@ -62,25 +113,23 @@ export function getLlmsFullTxt(): string {
   const experienceBlocks = experience
     .map((job) => {
       const highlights = job.highlights.map((h) => `- ${h}`).join("\n");
-      return `### ${job.role} @ ${job.company}\n${job.location} · ${job.period}\n\n${highlights}`;
+      return `### ${job.role} — ${job.company}\n${job.location} · ${job.period}\n\n${highlights}`;
     })
     .join("\n\n");
 
-  const projectBlocks = projects
-    .map((project) => {
-      const links = [
-        project.liveUrl ? `Live: ${project.liveUrl}` : null,
-        project.githubUrl ? `GitHub: ${project.githubUrl}` : null,
-      ]
-        .filter(Boolean)
-        .join(" | ");
+  const personalProjects = projects.filter(
+    (p) => p.context === "Personal Project" || p.tags.includes("Personal Project"),
+  );
+  const noorisysProjects = projects.filter(
+    (p) => p.context === "Noorisys Technologies",
+  );
+  const freelanceProjects = projects.filter(
+    (p) => p.context === "Freelance (Luis)",
+  );
 
-      const contextSuffix = project.context ? ` (${project.context})` : "";
-      const linksSuffix = links ? `\n${links}` : "";
-
-      return `### ${project.title}${contextSuffix}\n${project.description}\n\n${project.details}\n\nTechnologies: ${project.technologies.join(", ")}${linksSuffix}`;
-    })
-    .join("\n\n");
+  const personalBlocks = personalProjects.map(formatProjectBlock).join("\n\n");
+  const noorisysBlocks = noorisysProjects.map(formatProjectBlock).join("\n\n");
+  const freelanceBlocks = freelanceProjects.map(formatProjectBlock).join("\n\n");
 
   const certBlocks = certifications
     .map((cert) => {
@@ -89,19 +138,24 @@ export function getLlmsFullTxt(): string {
     })
     .join("\n");
 
+  const educationBlocks = education
+    .map(
+      (edu) =>
+        `- ${edu.degree} — ${edu.institution} (${edu.period}, ${edu.status})`,
+    )
+    .join("\n");
+
   const serviceBlocks = profile.footerServices
     .map((s) => `- ${s}`)
     .join("\n");
 
   return `# ${profile.name} — Full Profile
 
-> ${profile.title}
+> ${POSITIONING}
 
 ## Summary
 
 ${profile.aboutBio}
-
-${profile.philosophy}
 
 ${profile.philosophyDetail}
 
@@ -111,10 +165,11 @@ ${profile.philosophyDetail}
 - Email: ${profile.email}
 - GitHub: ${profile.github}
 - LinkedIn: ${profile.linkedin}
-- Portfolio: ${siteUrl}
+- Portfolio: ${canonicalUrl}
+- Summary Index: ${siteUrl}/llms.txt
 - Availability: ${profile.availability}
 
-## Skills
+## Technical Skills
 
 ${skillBlocks}
 
@@ -124,7 +179,25 @@ ${experienceBlocks}
 
 ## Projects
 
-${projectBlocks}
+Featured projects are **DentAssist AI**, **Welzo AI**, **AB Sidy**, and **E-Officine**. Projects are grouped below by engagement type to distinguish personal work, employer client work, and freelance work.
+
+### Employer Client Work (Noorisys Technologies Pvt. Ltd.)
+
+The following projects are associated with my role as a Software Engineer at Noorisys Technologies Pvt. Ltd. Descriptions reflect my individual contributions rather than sole ownership of the products.
+
+${noorisysBlocks}
+
+### Freelance Work (Luis)
+
+${freelanceBlocks}
+
+### Personal Projects
+
+${personalBlocks}
+
+## Education
+
+${educationBlocks}
 
 ## Certifications
 
